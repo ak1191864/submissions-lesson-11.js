@@ -1,0 +1,141 @@
+// Karel submission — do not remove the header or the function wrappers.
+// assignment: lesson-11
+//
+// Each problem below is wrapped in an outer function that returns its
+// main(k), so your instructor's grader can run and grade every one.
+
+// ──────────────────────────────────────────────────────────
+// Problem 1: simple (Simple)
+// ──────────────────────────────────────────────────────────
+function problem_1() {
+function processStreet(k) {
+  const leftCount = countGroup(k);   // ends on avenue 4
+  k.move();                          // avenue 5
+  const rightCount = countGroup(k);  // ends on avenue 8
+  k.move();                          // avenue 9
+  const sum = leftCount + rightCount;
+  for (let i = 0; i < sum; i++) {
+    k.putBeeper();
+    if (i < sum - 1) {
+      k.move();
+    }
+  }
+}
+
+// Checks 3 corners, returns how many had a beeper
+function countGroup(k) {
+  let count = 0;
+  for (let i = 0; i < 3; i++) {
+    if (k.beepersPresent()) {
+      count++;
+    }
+    k.move();
+  }
+  return count;
+}
+
+function goToNextStreet(k) {
+  turnAround(k);
+  while (k.frontIsClear()) {
+    k.move();
+  }
+  turnRight(k);  // face north
+  k.move();
+  turnRight(k);  // face east
+}
+
+function turnRight(k) {
+  for (let i = 0; i < 3; i++) {
+    k.turnLeft();
+  }
+}
+
+function turnAround(k) {
+  k.turnLeft();
+  k.turnLeft();
+}
+function main(k) {
+  for (let street = 3; street <= 6; street++) {
+    processStreet(k);
+    if (street < 6) {
+      goToNextStreet(k);
+    }
+  }
+}
+  return main;
+}
+
+// ──────────────────────────────────────────────────────────
+// Problem 2: moderate (Moderate)
+// ──────────────────────────────────────────────────────────
+function problem_2() {
+function putBeepers(k, amount) {
+  for (let i = 0; i < amount; i++) {
+    k.putBeeper();
+  }
+}
+function main(k) {
+  const totalBeepers = 17;
+  const boxSize = 5;
+  const fullBoxes = Math.floor(totalBeepers / boxSize);
+  const leftover = totalBeepers % boxSize;
+
+  for (let box = 0; box < fullBoxes; box++) {
+    putBeepers(k, boxSize);
+    k.move();
+  }
+  putBeepers(k, leftover);
+}
+  return main;
+}
+
+// ──────────────────────────────────────────────────────────
+// Problem 3: complex (Complex)
+// ──────────────────────────────────────────────────────────
+function problem_3() {
+function putBeepers(k, amount) {
+  for (let i = 0; i < amount; i++) {
+    k.putBeeper();
+  }
+}
+
+// From the east end of a street to avenue 1 of the next street, facing east
+function goToNextStreet(k) {
+  turnAround(k);
+  while (k.frontIsClear()) {
+    k.move();
+  }
+  turnRight(k);  // face north
+  k.move();
+  turnRight(k);  // face east
+}
+
+function turnRight(k) {
+  for (let i = 0; i < 3; i++) {
+    k.turnLeft();
+  }
+}
+
+function turnAround(k) {
+  k.turnLeft();
+  k.turnLeft();
+}
+function main(k) {
+  const numAvenues = 7;
+  const numStreets = 6;
+
+  for (let street = 1; street <= numStreets; street++) {
+    for (let avenue = 1; avenue <= numAvenues; avenue++) {
+      const count = (avenue * street) % 5;
+      putBeepers(k, count);
+      if (avenue < numAvenues) {
+        k.move();
+      }
+    }
+    if (street < numStreets) {
+      goToNextStreet(k);
+    }
+  }
+}
+  return main;
+}
